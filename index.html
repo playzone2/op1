@@ -5,7 +5,22 @@
 <title>PLAYZONE</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#000;color:#fff;
+html,body{
+  height:100%;
+  background:
+    radial-gradient(
+      ellipse at 50% 15%,
+      rgba(0,120,255,.22),
+      transparent 60%
+    ),
+    linear-gradient(
+      180deg,
+      #071426 0%,
+      #020713 55%,
+      #000000 100%
+    );
+  background-attachment:fixed;
+  color:#fff;
   font:14px/1.7 "Courier New",Courier,monospace;
   display:flex;align-items:center;justify-content:center}
 #w{width:100%;max-width:520px;padding:0 24px}
