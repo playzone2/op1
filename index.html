@@ -4,186 +4,223 @@
 <meta charset="utf-8">
 <title>PLAYZONE</title>
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+*,*::before,*::after{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
 
 html,body{
+  width:100%;
   min-height:100%;
-  background:
-    radial-gradient(circle at 50% 45%,
-      rgba(0,100,255,.22),transparent 40%),
-    radial-gradient(ellipse at 15% 15%,
-      rgba(0,75,180,.35),transparent 45%),
-    radial-gradient(ellipse at 85% 80%,
-      rgba(0,120,255,.25),transparent 45%),
-    linear-gradient(135deg,
-      #020817 0%,#071b3d 45%,#020817 100%);
-  background-attachment:fixed;
+  background:#000;
   color:#fff;
-  font:14px/1.7 "Courier New",Courier,monospace;
+  font:15px/1.5 "Arial",sans-serif;
+}
+
+body{
+  min-height:100vh;
   display:flex;
   align-items:center;
   justify-content:center;
-  position:relative;
   overflow-x:hidden;
-}
-
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  background-image:
-    linear-gradient(rgba(0,130,255,.08) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(0,130,255,.08) 1px,transparent 1px);
-  background-size:40px 40px;
-  mask-image:linear-gradient(to bottom,black,transparent 85%);
-  -webkit-mask-image:linear-gradient(to bottom,black,transparent 85%);
-  z-index:0;
-}
-
-body::after{
-  content:"";
-  position:fixed;
-  width:420px;
-  height:420px;
-  left:50%;
-  top:50%;
-  transform:translate(-50%,-50%);
-  background:radial-gradient(
-    circle,
-    rgba(0,120,255,.16) 0%,
-    rgba(0,80,200,.07) 40%,
-    transparent 70%
-  );
-  pointer-events:none;
-  z-index:0;
+  background:
+    linear-gradient(rgba(0,0,12,.12),rgba(0,0,12,.12)),
+    url("playzone-bg.png") center center / cover no-repeat fixed;
 }
 
 #w{
   position:relative;
   z-index:1;
-  width:100%;
-  max-width:520px;
-  padding:0 24px;
+  width:94%;
+  max-width:900px;
+  padding:20px 28px;
+  background:rgba(0,5,24,.70);
+  border:2px solid rgba(0,130,255,.85);
+  border-radius:18px;
+  box-shadow:
+    0 0 12px #008cff,
+    0 0 35px rgba(0,100,255,.65),
+    inset 0 0 25px rgba(0,100,255,.15);
+}
+
+#w::before{
+  content:"PLAYZONE";
+  display:block;
+  text-align:center;
+  font-size:clamp(35px,6vw,65px);
+  font-weight:900;
+  font-style:italic;
+  letter-spacing:.04em;
+  margin-bottom:22px;
+  color:#eaf6ff;
+  background:linear-gradient(180deg,#fff 20%,#7dbdff 55%,#087cff 90%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 12px #007bff);
 }
 
 .brand{
-  font-size:12px;
-  letter-spacing:.3em;
-  text-transform:uppercase;
-  color:#168cff;
-  margin-bottom:28px;
   display:flex;
   align-items:center;
-  text-shadow:0 0 12px rgba(0,130,255,.45);
+  justify-content:center;
+  gap:16px;
+  flex-wrap:wrap;
+  padding:12px;
+  margin-bottom:12px;
+  border-bottom:2px solid #008cff;
+  color:#fff;
+  font-size:18px;
+  text-shadow:0 0 10px #008cff;
 }
 
 .brand img{
-  width:32px;
-  height:32px;
-  border-radius:50%;
-  margin-right:12px;
-  box-shadow:0 0 12px rgba(0,130,255,.65);
-  border:1px solid rgba(0,140,255,.5);
+  width:38px;
+  height:38px;
+  object-fit:contain;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  margin:0;
 }
 
-
-hr{
-  border:none;
-  height:1px;
-  margin:20px 0;
-  background:linear-gradient(
-    90deg,
-    transparent,
-    rgba(0,130,255,.65),
-    transparent
-  );
-  box-shadow:0 0 8px rgba(0,130,255,.25);
-}
 .row{
   display:flex;
   justify-content:space-between;
-  min-height:38px;
   align-items:center;
-  gap:8px;
-  padding:7px 12px;
-  margin-bottom:6px;
-  background:rgba(0,90,200,.08);
-  border:1px solid rgba(0,130,255,.12);
-  border-radius:4px;
+  gap:12px;
+  min-height:38px;
+  padding:5px 12px;
+  margin-bottom:2px;
+  background:rgba(0,40,110,.20);
+  border:0;
+  border-radius:5px;
 }
 
 .lbl{
-  color:#69aeea;
+  color:#d8eaff;
   white-space:nowrap;
-  min-width:80px;
+  min-width:90px;
 }
 
 .val{
   text-align:right;
-  word-break:break-all;
+  word-break:break-word;
 }
 
-.ok{color:#0f0}
-.warn{color:#fc0}
-.err{color:#f44}
-.dim{color:#444}
+.ok{color:#00ff35}
+.warn{color:#ffe000}
+.err{color:#ff4545}
+.dim{color:#00dfff}
 
-#picker{margin-top:26px;display:none}
+hr{
+  height:1px;
+  border:0;
+  margin:12px 0;
+  background:linear-gradient(90deg,transparent,#008cff,transparent);
+  box-shadow:0 0 8px #008cff;
+}
+
+#picker{
+  margin-top:20px;
+  display:none;
+}
+
 .ptitle{
-  font-size:12px;
-  letter-spacing:.22em;
-  text-transform:uppercase;
-  color:#69aeea;
-  margin-bottom:16px;
+  font-size:16px;
+  font-weight:bold;
+  letter-spacing:.12em;
+  color:#fff;
+  margin-bottom:15px;
   text-align:center;
-  text-shadow:0 0 10px rgba(0,130,255,.4);
+  text-shadow:0 0 12px #008cff;
 }
+
+.btns{
+  display:flex;
+  justify-content:center;
+  gap:14px;
+}
+
 .btn{
   flex:1;
-  padding:15px 0;
-  background:linear-gradient(135deg,#087cff,#0046a8);
+  padding:16px 12px;
+  background:linear-gradient(135deg,#087cff,#001d70);
   color:#fff;
-  border:1px solid rgba(50,160,255,.7);
-  border-radius:4px;
-  font:bold 13px/1 "Courier New",Courier,monospace;
+  border:2px solid #008cff;
+  border-radius:9px;
+  font:bold 15px Arial,sans-serif;
   cursor:pointer;
   text-transform:uppercase;
-  letter-spacing:.12em;
+  letter-spacing:.08em;
   text-align:center;
-  box-shadow:0 0 14px rgba(0,110,255,.25);
+  box-shadow:0 0 12px #007bff, inset 0 0 12px rgba(0,100,255,.3);
   transition:all .2s ease;
 }
 
 .btn:hover:not(:disabled){
-  background:linear-gradient(135deg,#168cff,#0060d5);
-  box-shadow:0 0 20px rgba(0,130,255,.55);
+  background:linear-gradient(135deg,#168cff,#0046b8);
+  box-shadow:0 0 25px #008cff;
 }
 
 .btn.ghost{
-  background:rgba(0,20,50,.8);
-  color:#69aeea;
-  border:1px solid rgba(0,130,255,.4);
-  box-shadow:none;
+  background:rgba(0,10,35,.9);
+  color:#b8dcff;
+  border:2px solid #007bff;
 }
 
-.btn.ghost:hover:not(:disabled){
-  background:rgba(0,80,180,.2);
-  border-color:#168cff;
-  color:#fff;
-  box-shadow:0 0 15px rgba(0,130,255,.3);
+.btn:focus:not(:disabled){
+  outline:2px solid #fff;
+  outline-offset:3px;
 }
 
-.btn:focus:not(:disabled), .btn.ghost:focus:not(:disabled) { outline: 2px solid #0078d7; outline-offset: 2px; }
-
-.btn:disabled {
-  background: #1a1a1a;
-  color: #555;
-  border-color: #1a1a1a;
-  cursor: not-allowed;
+.btn:disabled{
+  background:#1a1a1a;
+  color:#555;
+  border-color:#333;
+  cursor:not-allowed;
 }
 
-#note{margin-top:18px;font-size:11px;color:#444;min-height:18px;text-align:center;}
+#note{
+  margin-top:20px;
+  min-height:18px;
+  text-align:center;
+  font-size:10px;
+  letter-spacing:.35em;
+  color:#d9ecff;
+  text-shadow:0 0 8px #008cff;
+}
+
+#note::after{
+  content:"PLAYZONE  •  ENJOY THE FREEDOM";
+  display:block;
+  margin-top:12px;
+}
+
+@media(max-width:600px){
+  #w{
+    width:96%;
+    padding:14px;
+  }
+  .brand{
+    gap:8px;
+    font-size:14px;
+  }
+  .row{
+    font-size:12px;
+    padding:5px;
+  }
+  .lbl{
+    min-width:65px;
+  }
+  .btn{
+    font-size:12px;
+    padding:14px 5px;
+  }
+}
+
 </style>
 </head>
 <body>
