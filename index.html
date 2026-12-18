@@ -27,17 +27,102 @@ html,body{
   overflow-x:hidden;
 }
 
-#w{width:100%;max-width:520px;padding:0 24px}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(0,130,255,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,130,255,.08) 1px,transparent 1px);
+  background-size:40px 40px;
+  mask-image:linear-gradient(to bottom,black,transparent 85%);
+  -webkit-mask-image:linear-gradient(to bottom,black,transparent 85%);
+  z-index:0;
+}
 
-.brand{font-size:12px;letter-spacing:.3em;text-transform:uppercase;
-  color:#444;margin-bottom:24px;display:flex;align-items:center;}
-.brand img{width:24px;height:24px;border-radius:50%;margin-right:12px;}
+body::after{
+  content:"";
+  position:fixed;
+  width:420px;
+  height:420px;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(
+    circle,
+    rgba(0,120,255,.16) 0%,
+    rgba(0,80,200,.07) 40%,
+    transparent 70%
+  );
+  pointer-events:none;
+  z-index:0;
+}
 
-hr{border:none;border-top:1px solid #1a1a1a;margin:14px 0}
-.row{display:flex;justify-content:space-between;min-height:24px;
-  align-items:baseline;gap:8px}
-.lbl{color:#555;white-space:nowrap;min-width:80px}
-.val{text-align:right;word-break:break-all}
+#w{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:520px;
+  padding:0 24px;
+}
+
+.brand{
+  font-size:12px;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:#168cff;
+  margin-bottom:28px;
+  display:flex;
+  align-items:center;
+  text-shadow:0 0 12px rgba(0,130,255,.45);
+}
+
+.brand img{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  margin-right:12px;
+  box-shadow:0 0 12px rgba(0,130,255,.65);
+  border:1px solid rgba(0,140,255,.5);
+}
+
+
+hr{
+  border:none;
+  height:1px;
+  margin:20px 0;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(0,130,255,.65),
+    transparent
+  );
+  box-shadow:0 0 8px rgba(0,130,255,.25);
+}
+.row{
+  display:flex;
+  justify-content:space-between;
+  min-height:38px;
+  align-items:center;
+  gap:8px;
+  padding:7px 12px;
+  margin-bottom:6px;
+  background:rgba(0,90,200,.08);
+  border:1px solid rgba(0,130,255,.12);
+  border-radius:4px;
+}
+
+.lbl{
+  color:#69aeea;
+  white-space:nowrap;
+  min-width:80px;
+}
+
+.val{
+  text-align:right;
+  word-break:break-all;
+}
 
 .ok{color:#0f0}
 .warn{color:#fc0}
@@ -45,16 +130,49 @@ hr{border:none;border-top:1px solid #1a1a1a;margin:14px 0}
 .dim{color:#444}
 
 #picker{margin-top:26px;display:none}
-.ptitle{font-size:11px;letter-spacing:.25em;text-transform:uppercase;
-  color:#555;margin-bottom:14px;text-align:center;}
-.btns{display:flex;gap:12px}
-.btn{flex:1;padding:14px 0;background:#fff;color:#000;border:none;
+.ptitle{
+  font-size:12px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:#69aeea;
+  margin-bottom:16px;
+  text-align:center;
+  text-shadow:0 0 10px rgba(0,130,255,.4);
+}
+.btn{
+  flex:1;
+  padding:15px 0;
+  background:linear-gradient(135deg,#087cff,#0046a8);
+  color:#fff;
+  border:1px solid rgba(50,160,255,.7);
+  border-radius:4px;
   font:bold 13px/1 "Courier New",Courier,monospace;
-  cursor:pointer;text-transform:uppercase;letter-spacing:.1em;
-  text-align:center;}
-.btn:hover:not(:disabled){background:#ccc}
-.btn.ghost{background:#000;color:#fff;border:1px solid #333}
-.btn.ghost:hover:not(:disabled){border-color:#666;color:#ccc}
+  cursor:pointer;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  text-align:center;
+  box-shadow:0 0 14px rgba(0,110,255,.25);
+  transition:all .2s ease;
+}
+
+.btn:hover:not(:disabled){
+  background:linear-gradient(135deg,#168cff,#0060d5);
+  box-shadow:0 0 20px rgba(0,130,255,.55);
+}
+
+.btn.ghost{
+  background:rgba(0,20,50,.8);
+  color:#69aeea;
+  border:1px solid rgba(0,130,255,.4);
+  box-shadow:none;
+}
+
+.btn.ghost:hover:not(:disabled){
+  background:rgba(0,80,180,.2);
+  border-color:#168cff;
+  color:#fff;
+  box-shadow:0 0 15px rgba(0,130,255,.3);
+}
 
 .btn:focus:not(:disabled), .btn.ghost:focus:not(:disabled) { outline: 2px solid #0078d7; outline-offset: 2px; }
 
